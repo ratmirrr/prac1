@@ -20,4 +20,14 @@ class Film extends Model
     {
         return $this->belongsToMany(Category::class)->withTimestamps();
     }
+
+        public function reviews()
+    {
+        return $this->hasMany(ReviewFilm::class);
+    }
+
+    public function ratings()
+    {
+        return $this->hasMany(RatingFilm::class);
+    }
 }

@@ -61,6 +61,8 @@
                 <td>{{ $film->age }}+</td>
                 <td class="text-end">
                     <a href="{{ route('films.categories.index', $film) }}" class="btn btn-sm btn-info">Жанры</a>
+                    <a href="{{ route('reviews.index', ['film_id' => $film->id]) }}" class="btn btn-sm btn-secondary">Отзывы</a>
+                    <a href="{{ route('ratings.index', ['film_id' => $film->id]) }}" class="btn btn-sm btn-secondary">Оценки</a>
                     <a href="{{ route('films.edit', $film) }}" class="btn btn-sm btn-warning">Изменить</a>
                     <form action="{{ route('films.destroy', $film) }}" method="POST" class="d-inline"
                           onsubmit="return confirm('Удалить фильм?')">
