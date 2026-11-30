@@ -3,19 +3,21 @@
 namespace App\Models;
 
 use Illuminate\Database\Eloquent\Model;
+use Illuminate\Database\Eloquent\SoftDeletes;
 
 class ReviewFilm extends Model
 {
+    use SoftDeletes;
+
     protected $fillable = ['film_id', 'user_id', 'text', 'approved'];
 
     protected $casts = ['approved' => 'boolean'];
 
     public function film()
     {
-        return $this->belongsTo(Film::class);
+        return $this->belongsTo(Film::class)->withTrashed();
     }
 
-    // withTrashed: отзыв остаётся читаемым, даже если пользователь удалён
     public function user()
     {
         return $this->belongsTo(User::class)->withTrashed();
